@@ -297,7 +297,7 @@ body {
         <a href="#upload">Upload</a>
         <a href="#expenses">Expenses</a>
         <a href="{% url 'spend_dashboard' userid %}">Report</a>
-        <a href="">Logout</a>
+        <a href="{% url 'logout' %}">Logout</a>
     </nav>
 </header>
 <p class="welcome-text">Welcome:  {{ username }}</p>
