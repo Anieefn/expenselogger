@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Expense</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 40px;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        a {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Edit Expense Entry</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label>Category</label>
+            <input type="text" name="category" value="{{ entry.category }}" required>
+
+            <label>Shop</label>
+            <input type="text" name="shop" value="{{ entry.shop }}" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" step="0.01" name="price" value="{{ entry.price }}" required>
+
+            <button type="submit">Update Entry</button>
+        </form>
+        <a href="{% url 'home' userid %}">← Back to Home</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,380 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScanSpend Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom right, #e0f7fa, #ede7f6);
+    padding-top: 80px;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    height: 80px;
+    background: linear-gradient(90deg, #1976d2, #00bcd4);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 1px;
+    border-bottom: 4px solid #0d47a1;
+}
+
+/* Logo */
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Navigation */
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif;
+}
+
+.nav-links a:hover {
+    color: #c3f0ff;
+    transform: scale(1.05);
+}
+
+/* Welcome Text */
+.welcome-text {
+    font-size: 32px;
+    margin-top: 30px;
+    margin-left: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    color: #1a237e;
+}
+
+/* Stat Cards */
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 40px;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(25, 118, 210, 0.1);
+    padding: 25px 35px;
+    min-width: 260px;
+    text-align: center;
+    font-size: 22px;
+    font-family: 'Roboto', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 150, 136, 0.2);
+}
+
+.stat-card p {
+    font-size: 20px;
+    margin: 12px 0 0 0;
+    font-weight: bold;
+    color: #00796b;
+}
+
+/* Upload Section */
+#upload {
+    background: linear-gradient(to right, #fffde7, #fff8e1);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: all 0.4s ease-in-out;
+    margin-top: 40px;
+}
+
+#upload:hover {
+    background: linear-gradient(to right, #fff3e0, #fffde7);
+    transform: scale(1.01);
+    box-shadow: 0 14px 28px rgba(255, 202, 40, 0.2);
+}
+
+#upload h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #ff6f00;
+    margin-bottom: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed #ff9800;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.upload-box:hover {
+    border-color: #ffcc80;
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.2);
+}
+
+.upload-box p {
+    font-size: 18px;
+    color: #6d4c41;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.upload-box input[type="file"] {
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    background-color: #f2f2f2;
+}
+
+/* Expenses Section */
+#expenses h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+    font-size: 26px;
+    margin-top: 60px;
+    color: #263238;
+}
+
+/* Footer */
+.footer {
+     position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #1a237e;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 60px;
+    font-size: 14px;
+    border-top: 4px solid #00e5ff;
+}
+.edit-button {
+    background-color: #007bff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.edit-button:hover {
+    background-color: #0056b3;
+}
+
+.footer a {
+    color: #b2ebf2;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer a:hover {
+    color: #ffffff;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+    .stats-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .welcome-text {
+        font-size: 26px;
+        text-align: center;
+        margin-left: 0;
+    }
+
+    .stat-card {
+        width: 80%;
+        min-width: unset;
+    }
+
+    .nav-links {
+        gap: 15px;
+        font-size: 16px;
+    }
+}
+
+#report {
+    margin-top: 60px;
+    padding: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Heading */
+#report h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #2a2a72;
+}
+
+/* Chart Boxes */
+.dashboard-box {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.dashboard-box:hover {
+    transform: scale(1.02);
+}
+
+.dashboard-box h5 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #0d47a1;
+    font-weight: 600;
+}
+
+.chart-placeholder {
+    height: 300px;
+    background: repeating-linear-gradient(
+        45deg,
+        #f2f2f2,
+        #f2f2f2 10px,
+        #ffffff 10px,
+        #ffffff 20px
+    );
+    border: 2px dashed #bbdefb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    font-size: 18px;
+}
+</style>
+</head>
+<body>
+<header class="header">
+    <div class="logo">ScanSpend</div>
+    <nav class="nav-links">
+        <a href="#dashboard">Home</a>
+        <a href="#upload">Upload</a>
+        <a href="#expenses">Expenses</a>
+        <a href="{% url 'spend_dashboard' userid %}">Report</a>
+        <a href="">Logout</a>
+    </nav>
+</header>
+<p class="welcome-text">Welcome:  {{ username }}</p>
+<div class="stats-container" id="dashboard">
+    <div class="stat-card">
+        Total This Month
+        <p>₹{{ total_month }}</p>
+    </div>
+    <div class="stat-card">
+        Most Spent Category
+        <p>{{ max_category }}</p>
+    </div>
+
+   <div class="stat-card">
+    Last Uploaded
+    {% for p in posts %}
+       {% if forloop.first %}
+            <p>{{ p.category }}</p>
+        {% endif %}
+    {% endfor %}
+</div>
+
+</div>
+
+<div class="container mt-5" id="upload">
+    <h2>Upload Your Bill</h2>
+    <form method="POST" action="{% url 'home' userid %}" enctype="multipart/form-data" class="upload-box mt-3">
+        {% csrf_token %}
+        <p>Drag and drop bill image here or click to upload</p>
+        <input type="file" name="bill_image" class="form-control mt-2" accept="image/*" required />
+        <select name="category" class="form-select mt-2" required>
+            <option value="">Select Category</option>
+            <option value="Food">Food</option>
+            <option value="Grocery">Grocery</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+        </select>
+        <button type="submit" class="btn btn-primary mt-3">Upload</button>
+    </form>
+</div>
+
+<div class="container mt-5" id="expenses">
+    <h2>Your Expenses</h2>
+    <table class="table table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Actions</th> <!-- New column -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in posts %}
+            <tr>
+                <td>{{ p.date }}</td>
+                <td>{{ p.shop }}</td>
+                <td>{{ p.category }}</td>
+                <td>₹{{ p.price }}</td>
+                <td>
+                    <a href="{% url 'edit_entry' userid p.id %}" class="edit-button">Edit</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No expenses found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<footer class="footer">
+    © 2025 ScanSpend | Designed by Anieef |
+    <a href="#">Privacy</a> |
+    <a href="#">Terms</a> |
+    <a href="#">Contact</a>
+</footer>
+</body>
+</html>

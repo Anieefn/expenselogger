@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ username }}'s Spend Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #e0f7fa, #e3f2fd);
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            height: 80px;
+            background: linear-gradient(90deg, #1976d2, #00bcd4);
+            color: white;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 30px;
+            letter-spacing: 1px;
+            border-bottom: 4px solid #0d47a1;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .nav-links a:hover {
+            color: #c3f0ff;
+            transform: scale(1.05);
+        }
+
+        .report-title {
+            text-align: center;
+            margin: 110px 0 10px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .report-title i {
+            margin-right: 10px;
+            color: #2c3e50;
+        }
+
+        .charts-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .chart-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 450px;
+            max-width: 90vw;
+        }
+
+        .chart-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #0d47a1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        .footer {
+            width: 100%;
+            background: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 14px;
+            border-top: 4px solid #00e5ff;
+        }
+
+        .footer a {
+            color: #b2ebf2;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header" aria-label="Main Navigation">
+    <div class="logo">ScanSpend</div>
+    <nav class="nav-links">
+        <a href="{% url 'home' userid %}">Home</a>
+        <a href="{% url 'spend_dashboard' userid %}">Report</a>
+        <a href="#">Logout</a>
+    </nav>
+</header>
+
+<div class="report-title">
+    <i class="fas fa-chart-pie"></i> EXPENSE REPORTS
+</div>
+
+<div class="charts-container">
+    <!-- Pie Chart Card -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <i class="fas fa-tags"></i> Category-wise Breakdown
+        </div>
+        <canvas id="categoryChart" aria-label="Category Breakdown Chart" role="img"></canvas>
+    </div>
+
+    <!-- Bar Chart Card -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <i class="fas fa-calendar-alt"></i> Monthly Spending
+        </div>
+        <canvas id="monthlyChart" aria-label="Monthly Spending Chart" role="img"></canvas>
+    </div>
+</div>
+
+<script>
+    const months = {{ months|safe }};
+    const monthlyTotals = {{ monthly_totals|safe }};
+    const categories = {{ categories|safe }};
+    const categoryTotals = {{ category_totals|safe }};
+
+    // Monthly Bar Chart
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Monthly Spend (₹)',
+                data: monthlyTotals,
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Monthly Spending Overview',
+                    font: { size: 16 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: context => `₹${context.parsed.y}`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value => `₹${value}`
+                    }
+                }
+            }
+        }
+    });
+
+    // Category Pie Chart
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'pie',
+        data: {
+            labels: categories,
+            datasets: [{
+                label: 'Category Spend (₹)',
+                data: categoryTotals,
+                backgroundColor: [
+                    '#FF6384', '#36A2EB', '#FFCE56',
+                    '#4BC0C0', '#9966FF', '#FF9F40',
+                    '#8BC34A', '#F44336', '#00BCD4'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Spending by Category',
+                    font: { size: 16 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: context => `${context.label}: ₹${context.parsed}`
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<footer class="footer">
+    © 2025 ScanSpend | Designed by Anieef |
+    <a href="#">Privacy</a> |
+    <a href="#">Terms</a> |
+    <a href="#">Contact</a>
+</footer>
+
+</body>
+</html>
