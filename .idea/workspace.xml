@@ -5,28 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="17b0d05f-7769-4821-8e75-c137f93e062c" name="Changes" comment="# report">
-      <change afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/DjangoProject/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/DjangoProject/asgi.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/DjangoProject/settings.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/DjangoProject/urls.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/DjangoProject/wsgi.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/admin.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/apps.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/migrations/0001_initial.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/migrations/0002_alter_loggerbook_price.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/migrations/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/models.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/tests.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/logger/views.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/manage.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logger/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/logger/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/home.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/report.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/report.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/login.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,7 +49,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "django.template.preview.state": "SHOW_EDITOR_AND_PREVIEW",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "main",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -131,7 +110,7 @@
       <workItem from="1754971617881" duration="70000" />
       <workItem from="1754975428204" duration="6899000" />
       <workItem from="1754988887457" duration="3865000" />
-      <workItem from="1755057220429" duration="5580000" />
+      <workItem from="1755057220429" duration="5716000" />
     </task>
     <task id="LOCAL-00001" summary="# report">
       <option name="closed" value="true" />
