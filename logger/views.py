@@ -73,7 +73,7 @@ def book(request, userid):
             buyer = lines[0] if lines else "Unknown"
 
             # Find amount in text
-            amount_pattern = r'(?:Total|Amount|Grand Total|total value|NET AMT)[^\d]*(₹|Rs\.?)?\s?([\d,]+(?:\.\d{1,3})?)'
+            amount_pattern = r'(?:Total|Amount|Grand Total|total value|Total Value|NET AMT)[^\d]*(₹|Rs\.?)?\s?([\d,]+(?:\.\d{1,3})?)'
             matches = re.findall(amount_pattern, text, flags=re.IGNORECASE)
 
             if matches:
